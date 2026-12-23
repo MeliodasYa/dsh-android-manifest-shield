@@ -1,0 +1,70 @@
+{
+  "name": "dsh-android-manifest-shield",
+  "version": "0.1.0",
+  "description": "Zero-token Android AndroidManifest.xml & Kotlin security auditor: flags android:exported='true' on components lacking android:permission, android:debuggable='true', android:allowBackup='true' exposing app DBs, usesCleartextTraffic='true', and WebView setJavaScriptEnabled + setAllowFileAccess(true).",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "server/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./assets/icon-180.png",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "android",
+    "manifest",
+    "kotlin",
+    "webview",
+    "security"
+  ],
+  "author": "MeliodasYa",
+  "license": "MIT",
+  "homepage": "https://github.com/MeliodasYa/dsh-android-manifest-shield#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeliodasYa/dsh-android-manifest-shield.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MeliodasYa/dsh-android-manifest-shield/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
